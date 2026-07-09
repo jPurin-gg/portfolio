@@ -1,0 +1,38 @@
+{
+  "$schema": "./schemas/projects.schema.json",
+  "projects": [
+    {
+      "id": "otsuge",
+      "title": "OTSUGE",
+      "summary": "TypeScript で作っている Web アプリケーション。GitHub の情報を正本にしながら、公開 URL を後から追加できる形で掲載しています。",
+      "repo": "jPurin-gg/OTSUGE",
+      "liveUrl": null,
+      "tags": ["TypeScript", "Web アプリ"],
+      "order": 1,
+      "featured": true,
+      "draft": false
+    },
+    {
+      "id": "fitlog",
+      "title": "fitlog",
+      "summary": "日々の記録を扱うアプリケーション。個人で使い続けることを前提に、機能と運用を育てている作品です。",
+      "repo": "jPurin-gg/fitlog",
+      "liveUrl": null,
+      "tags": ["TypeScript", "個人ツール"],
+      "order": 2,
+      "featured": true,
+      "draft": false
+    },
+    {
+      "id": "piclog",
+      "title": "PicLog",
+      "summary": "写真や動画の閲覧体験を扱う Web アプリケーション。メディアをどう整理し、見返しやすくするかを試しています。",
+      "repo": "jPurin-gg/PicLog",
+      "liveUrl": null,
+      "tags": ["TypeScript", "メディア"],
+      "order": 3,
+      "featured": true,
+      "draft": false
+    }
+  ]
+}

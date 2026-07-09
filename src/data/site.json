@@ -1,0 +1,32 @@
+{
+  "$schema": "./schemas/site.schema.json",
+  "name": "Mitsuki Honma",
+  "handle": "jPurin-gg",
+  "role": "修士学生 / ソフトウェアエンジニア",
+  "status": "大学院で学びながら、日常で使える Web アプリケーションを作っています。",
+  "intro": "設計、実装、運用まで見通しながら、触り続けられる小さなプロダクトを育てることに関心があります。",
+  "location": "日本",
+  "githubUrl": "https://github.com/jPurin-gg",
+  "contactUrl": "mailto:24.m.honma.nutfes@gmail.com",
+  "contactLabel": "メール",
+  "focusAreas": [
+    "Web アプリケーション開発",
+    "TypeScript / Go",
+    "プロダクトを意識した実装",
+    "自前サーバーでの公開"
+  ],
+  "strengths": [
+    {
+      "title": "使い続ける前提で作る",
+      "body": "一度作って終わりではなく、あとから直しやすいデータ構造や運用方法を重視します。"
+    },
+    {
+      "title": "小さく出して育てる",
+      "body": "MVP を先に動かし、使いながら必要な機能や見せ方を判断します。"
+    },
+    {
+      "title": "公開まで見る",
+      "body": "GitHub、自前サーバー、Cloudflare Tunnel など、作ったものを見られる状態にするところまで扱います。"
+    }
+  ]
+}

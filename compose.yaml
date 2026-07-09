@@ -1,0 +1,14 @@
+services:
+  portfolio:
+    build: .
+    ports:
+      - "4321:4321"
+    environment:
+      GITHUB_TOKEN: ${GITHUB_TOKEN:-}
+    volumes:
+      - .:/app
+      - node_modules:/app/node_modules
+    command: npm run dev:host
+
+volumes:
+  node_modules:
