@@ -5,7 +5,7 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "dev:host": "astro dev --host 0.0.0.0",
+    "dev:host": "astro dev --host 0.0.0.0 --force",
     "build": "astro check && astro build",
     "preview": "astro preview",
     "validate:data": "tsx scripts/validate-data.ts"

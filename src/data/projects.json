@@ -4,10 +4,20 @@
     {
       "id": "otsuge",
       "title": "OTSUGE",
-      "summary": "TypeScript で作っている Web アプリケーション。GitHub の情報を正本にしながら、公開 URL を後から追加できる形で掲載しています。",
+      "summary": "ランダムなタイミングで購読者へWeb Push通知を送るPWA．通知の登録，配信，スケジュール管理を分けて運用できるようにしています．",
       "repo": "jPurin-gg/OTSUGE",
       "liveUrl": null,
-      "tags": ["TypeScript", "Web アプリ"],
+      "tags": ["TypeScript", "Next.js", "Web Push", "PWA", "Docker", "PostgreSQL"],
+      "role": "設計 / 実装 / 運用",
+      "period": "継続開発",
+      "status": "開発中",
+      "primary": true,
+      "images": [],
+      "caseStudy": {
+        "challenge": "購読者への通知配信では，登録情報，配信タイミング，管理操作を分けて扱い，運用時の変更に対応する必要がありました．",
+        "implementation": "Next.jsのフロントエンド，API，データベース，CronをDocker Composeで分離し，開発ではSQLite，本番ではPostgreSQLを使う構成にしています．",
+        "outcome": "ローカルと本番で環境変数を分け，ヘルスチェックと内部APIの認証を含めた公開運用の形まで整えています．"
+      },
       "order": 1,
       "featured": true,
       "draft": false
@@ -15,10 +25,20 @@
     {
       "id": "fitlog",
       "title": "fitlog",
-      "summary": "日々の記録を扱うアプリケーション。個人で使い続けることを前提に、機能と運用を育てている作品です。",
+      "summary": "トレーニングの記録とメニュー管理を扱うWebアプリケーション．日々の入力を続けやすくし，記録を振り返れる形を目指しています．",
       "repo": "jPurin-gg/fitlog",
       "liveUrl": null,
-      "tags": ["TypeScript", "個人ツール"],
+      "tags": ["TypeScript", "Next.js", "Go", "PostgreSQL", "Docker", "Cloudflare Tunnel"],
+      "role": "設計 / 実装 / 運用",
+      "period": "継続開発",
+      "status": "開発中",
+      "primary": false,
+      "images": [],
+      "caseStudy": {
+        "challenge": "トレーニング記録は入力の負担が大きいと続かないため，日々の記録と後からの振り返りを両立させる必要がありました．",
+        "implementation": "Next.jsのフロントエンドとGoのAPI，PostgreSQLをDocker Composeで構成し，本番では外部公開をCloudflare Tunnelやリバースプロキシへ委ねられるようにしています．",
+        "outcome": "データベースをホストへ直接公開せず，フロントエンドとAPIの公開範囲を分けた状態で継続開発できる構成にしています．"
+      },
       "order": 2,
       "featured": true,
       "draft": false
@@ -26,13 +46,23 @@
     {
       "id": "piclog",
       "title": "PicLog",
-      "summary": "写真や動画の閲覧体験を扱う Web アプリケーション。メディアをどう整理し、見返しやすくするかを試しています。",
+      "summary": "写真や動画の閲覧体験を扱うWebアプリケーション．メディアをどう整理し，見返しやすくするかを試しています．",
       "repo": "jPurin-gg/PicLog",
       "liveUrl": null,
       "tags": ["TypeScript", "メディア"],
+      "role": "設計 / 実装",
+      "period": "継続開発",
+      "status": "構想中",
+      "primary": false,
+      "images": [],
+      "caseStudy": {
+        "challenge": "写真や動画をため込んだ後でも，必要なものを見つけて見返しやすい閲覧体験が必要でした．",
+        "implementation": "メディアの整理方法と画面上での探しやすさを検討し，表示の軽さも意識して実装しています．",
+        "outcome": "メディアを扱うUIで，情報の見つけやすさと表示体験を両立する方法を継続して試しています．"
+      },
       "order": 3,
-      "featured": true,
-      "draft": false
+      "featured": false,
+      "draft": true
     }
   ]
 }

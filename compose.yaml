@@ -8,7 +8,7 @@ services:
     volumes:
       - .:/app
       - node_modules:/app/node_modules
-    command: npm run dev:host
+    command: sh -c "npx astro dev stop || true && npm run dev:host"
 
 volumes:
   node_modules:

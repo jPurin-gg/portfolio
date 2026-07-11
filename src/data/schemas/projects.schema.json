@@ -18,6 +18,10 @@
           "repo",
           "liveUrl",
           "tags",
+          "role",
+          "period",
+          "status",
+          "caseStudy",
           "order",
           "featured",
           "draft"
@@ -44,11 +48,62 @@
             "minItems": 1,
             "items": { "type": "string", "minLength": 1 }
           },
+          "role": { "type": "string", "minLength": 1 },
+          "period": { "type": "string", "minLength": 1 },
+          "status": { "type": "string", "minLength": 1 },
+          "primary": {
+            "type": "boolean",
+            "default": false
+          },
+          "images": {
+            "type": "array",
+            "default": [],
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["src", "alt"],
+              "properties": {
+                "src": {
+                  "type": "string",
+                  "pattern": "^/projects/[a-z0-9][a-z0-9-]*/\\S+$"
+                },
+                "alt": { "type": "string", "minLength": 1 },
+                "caption": { "type": "string", "minLength": 1 }
+              }
+            }
+          },
+          "caseStudy": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["challenge", "implementation", "outcome"],
+            "properties": {
+              "challenge": { "type": "string", "minLength": 1 },
+              "implementation": { "type": "string", "minLength": 1 },
+              "outcome": { "type": "string", "minLength": 1 }
+            }
+          },
           "order": { "type": "number" },
           "featured": { "type": "boolean" },
           "draft": { "type": "boolean" }
         }
       }
     }
-  }
+  },
+  "allOf": [
+    {
+      "properties": {
+        "projects": {
+          "contains": {
+            "type": "object",
+            "required": ["primary"],
+            "properties": {
+              "primary": { "const": true }
+            }
+          },
+          "minContains": 0,
+          "maxContains": 1
+        }
+      }
+    }
+  ]
 }

@@ -23,9 +23,11 @@ const avatarUrl = `https://github.com/${site.handle}.png?size=480`;
           <span>@{site.handle}</span>
         </a>
         <nav class="nav-links">
-          <a href="#works">作品</a>
-          <a href="#about">自己紹介</a>
-          <a href="#contact">連絡先</a>
+          <a href="#works">制作実績</a>
+          <a href="#career">経歴</a>
+          <a href="#profile">技術</a>
+          <a href="#about">開発方針</a>
+          <a href="#contact">連絡</a>
         </nav>
       </div>
     </header>
@@ -34,37 +36,52 @@ const avatarUrl = `https://github.com/${site.handle}.png?size=480`;
       <section class="page-shell hero" aria-labelledby="hero-title">
         <div class="hero-copy">
           <p class="eyebrow">{site.role}</p>
-          <h1 id="hero-title">作って、使って、育てる。</h1>
+          <h1 id="hero-title">{site.headline}</h1>
           <p class="lead">{site.status}</p>
           <p class="lead">{site.intro}</p>
           <div class="hero-actions">
-            <a class="button" href="#works">作品を見る</a>
+            <a class="button" href="#works">制作実績を見る</a>
             <a class="button secondary" href={site.githubUrl} target="_blank" rel="noreferrer">GitHub</a>
           </div>
         </div>
 
         <aside class="profile-card" aria-label="プロフィール概要">
-          <img src={avatarUrl} width="480" height="480" alt={`${site.name} の GitHub アバター`} />
+          <div class="profile-identity">
+            <img src={avatarUrl} width="96" height="96" alt="" />
+            <div>
+              <p class="profile-label">Profile</p>
+              <h2>{site.name}</h2>
+              <p>{site.location}</p>
+            </div>
+          </div>
           <div class="profile-card-body">
-            <h2>{site.name}</h2>
-            <p>{site.location}</p>
+            {
+              site.profileFacts.length > 0 ? (
+                <dl class="profile-facts">
+                  {site.profileFacts.map((fact) => (
+                    <div>
+                      <dt>{fact.label}</dt>
+                      <dd>{fact.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              ) : null
+            }
           </div>
         </aside>
       </section>
 
       <section class="page-shell section" id="works" aria-labelledby="works-title">
         <div class="section-intro">
-          <h2 id="works-title">作品</h2>
-          <p>
-            作品は <code>src/data/projects.json</code> から生成しています。GitHub の公開情報を補完し、公開 URL は JSON に明示します。
-          </p>
+          <h2 id="works-title">制作実績</h2>
+          <p>必要になったものを作り，公開後も使い続けています．</p>
         </div>
 
         {
           projects.length > 0 ? (
             <div class="project-grid">
               {projects.map((project) => {
-                const description = project.githubDescription ?? project.summary;
+                const description = project.summary;
                 const tags = [
                   project.githubLanguage,
                   ...project.githubTopics,
@@ -73,39 +90,78 @@ const avatarUrl = `https://github.com/${site.handle}.png?size=480`;
                 const uniqueTags = Array.from(new Set(tags)).slice(0, 4);
 
                 return (
-                  <article class="project-card">
+                  <article class:list={["project-card", { "is-primary": project.primary, "has-image": project.images.length > 0 }]}>
+                    {
+                      project.images[0] ? (
+                        <div class="project-card-media">
+                          <img
+                            src={project.images[0].src}
+                            alt={project.images[0].alt}
+                            width="960"
+                            height="600"
+                            loading="lazy"
+                          />
+                        </div>
+                      ) : null
+                    }
                     <div class="project-card-main">
+                      <p class="project-repo">{project.repo}</p>
                       <h3>{project.title}</h3>
                       <p class="project-summary">{description}</p>
-                      <div class="project-meta" aria-label={`${project.title} tags`}>
+                      {
+                        project.primary ? (
+                          <div class="primary-notes" aria-label={`${project.title} の設計メモ`}>
+                            <div>
+                              <h4>何が必要だったか</h4>
+                              <p>{project.caseStudy.challenge}</p>
+                            </div>
+                            <div>
+                              <h4>どう作ったか</h4>
+                              <p>{project.caseStudy.implementation}</p>
+                            </div>
+                            <div>
+                              <h4>どこまでできたか</h4>
+                              <p>{project.caseStudy.outcome}</p>
+                            </div>
+                          </div>
+                        ) : null
+                      }
+                      <dl class="project-facts">
+                        <div>
+                          <dt>担当</dt>
+                          <dd>{project.role}</dd>
+                        </div>
+                        <div>
+                          <dt>期間</dt>
+                          <dd>{project.period}</dd>
+                        </div>
+                        <div>
+                          <dt>状態</dt>
+                          <dd>{project.status}</dd>
+                        </div>
+                      </dl>
+                      <div class="project-meta" aria-label={`${project.title} のタグ`}>
                         {uniqueTags.map((tag) => (
                           <span class="tag">{tag}</span>
                         ))}
                       </div>
                     </div>
                     <div class="project-card-footer">
-                      {!project.metadataAvailable && (
-                        <p class="small-note">GitHub 情報を取得できなかったため、JSON の内容を表示しています。</p>
-                      )}
                       {project.githubUpdatedAt && (
                         <p class="small-note">
                           更新日 {new Date(project.githubUpdatedAt).toISOString().slice(0, 10)}
                         </p>
                       )}
                       <div class="card-actions">
+                        {project.liveUrl ? <a class="button" href={project.liveUrl} target="_blank" rel="noreferrer">公開サイト</a> : null}
                         <button
-                          class="button secondary"
+                          class:list={["button", { secondary: Boolean(project.liveUrl) }]}
                           type="button"
                           data-dialog-open={`project-dialog-${project.id}`}
                         >
                           詳細
                         </button>
-                        {project.liveUrl ? (
-                          <a class="button" href={project.liveUrl} target="_blank" rel="noreferrer">公開ページ</a>
-                        ) : (
-                          <span class="button secondary" aria-disabled="true">公開準備中</span>
-                        )}
-                        <a class="button secondary" href={project.githubUrl} target="_blank" rel="noreferrer">GitHub</a>
+                        <a class="text-link" href={project.githubUrl} target="_blank" rel="noreferrer">GitHub でコードを見る</a>
                       </div>
                     </div>
                     <dialog class="project-dialog" id={`project-dialog-${project.id}`}>
@@ -125,20 +181,68 @@ const avatarUrl = `https://github.com/${site.handle}.png?size=480`;
                           </button>
                         </div>
                         <div class="dialog-body">
-                          <p>{description}</p>
-                          <div class="project-meta" aria-label={`${project.title} detail tags`}>
+                          {
+                            project.images.length > 0 ? (
+                              <div class="project-media-gallery" aria-label={`${project.title} の画面`}>
+                                {project.images.map((image) => (
+                                  <figure class="project-media-item">
+                                    <img
+                                      src={image.src}
+                                      alt={image.alt}
+                                      width="1440"
+                                      height="900"
+                                      loading="lazy"
+                                    />
+                                    {image.caption ? <figcaption>{image.caption}</figcaption> : null}
+                                  </figure>
+                                ))}
+                              </div>
+                            ) : null
+                          }
+                          <div class="detail-block">
+                            <h4>概要</h4>
+                            <p>{description}</p>
+                          </div>
+                          <div class="detail-block case-study-grid">
+                            <div class="case-study-item">
+                              <h4>課題</h4>
+                              <p>{project.caseStudy.challenge}</p>
+                            </div>
+                            <div class="case-study-item">
+                              <h4>実装</h4>
+                              <p>{project.caseStudy.implementation}</p>
+                            </div>
+                            <div class="case-study-item">
+                              <h4>成果</h4>
+                              <p>{project.caseStudy.outcome}</p>
+                            </div>
+                          </div>
+                          <div class="detail-block">
+                            <h4>制作情報</h4>
+                            <dl class="project-facts dialog-facts">
+                              <div>
+                                <dt>担当</dt>
+                                <dd>{project.role}</dd>
+                              </div>
+                              <div>
+                                <dt>期間</dt>
+                                <dd>{project.period}</dd>
+                              </div>
+                              <div>
+                                <dt>状態</dt>
+                                <dd>{project.status}</dd>
+                              </div>
+                            </dl>
+                          </div>
+                          <div class="project-meta" aria-label={`${project.title} のタグ`}>
                             {uniqueTags.map((tag) => (
                               <span class="tag">{tag}</span>
                             ))}
                           </div>
                         </div>
                         <div class="card-actions">
-                          {project.liveUrl ? (
-                            <a class="button" href={project.liveUrl} target="_blank" rel="noreferrer">公開ページ</a>
-                          ) : (
-                            <span class="button secondary" aria-disabled="true">公開準備中</span>
-                          )}
-                          <a class="button secondary" href={project.githubUrl} target="_blank" rel="noreferrer">GitHub</a>
+                          {project.liveUrl ? <a class="button" href={project.liveUrl} target="_blank" rel="noreferrer">公開サイト</a> : null}
+                          <a class="text-link" href={project.githubUrl} target="_blank" rel="noreferrer">GitHub でコードを見る</a>
                         </div>
                       </div>
                     </dialog>
@@ -149,19 +253,81 @@ const avatarUrl = `https://github.com/${site.handle}.png?size=480`;
           ) : (
             <div class="strength-item">
               <h3>作品はまだ表示されていません</h3>
-              <p><code>src/data/projects.json</code> の <code>featured</code> を true にすると一覧に表示されます。</p>
+              <p>公開できる作品がまとまり次第，ここに掲載します．</p>
             </div>
           )
         }
       </section>
 
+      {
+        site.timeline.length > 0 ? (
+          <section class="page-shell section" id="career" aria-labelledby="career-title">
+            <div class="section-intro">
+              <h2 id="career-title">経歴</h2>
+              <p>学業と個人開発の経過です．</p>
+            </div>
+            <div class="timeline-list">
+              {site.timeline.map((item) => (
+                <article class="timeline-item">
+                  <p class="timeline-period">{item.period}</p>
+                  <div>
+                    <h3>{item.title}</h3>
+                    {item.organization ? <p class="timeline-organization">{item.organization}</p> : null}
+                    <p>{item.body}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
+        ) : null
+      }
+
+      {
+        site.research || site.skillGroups.length > 0 ? (
+          <section class="page-shell section" id="profile" aria-labelledby="profile-title">
+            <div class="section-intro">
+              <h2 id="profile-title">技術</h2>
+              <p>実際の制作と公開環境で使っている技術です．</p>
+            </div>
+            <div class="profile-section-grid">
+              {site.research ? (
+                <article class="research-panel">
+                  <h3>{site.research.title}</h3>
+                  <p>{site.research.summary}</p>
+                  {site.research.keywords.length > 0 ? (
+                    <div class="project-meta" aria-label="研究・関心キーワード">
+                      {site.research.keywords.map((keyword) => (
+                        <span class="tag">{keyword}</span>
+                      ))}
+                    </div>
+                  ) : null}
+                </article>
+              ) : null}
+
+              {site.skillGroups.length > 0 ? (
+                <div class="skill-group-list" aria-label="技術スタック">
+                  {site.skillGroups.map((group) => (
+                    <article class="skill-group">
+                      <h3>{group.title}</h3>
+                      <ul>
+                        {group.items.map((item) => (
+                          <li>{item}</li>
+                        ))}
+                      </ul>
+                    </article>
+                  ))}
+                </div>
+              ) : null}
+            </div>
+          </section>
+        ) : null
+      }
+
       <section class="page-shell section" id="about" aria-labelledby="about-title">
         <div class="about-layout">
           <div>
-            <h2 id="about-title">自己紹介と強み</h2>
-            <p class="lead">
-              修士学生としての現在の立場を持ちつつ、社会人になった後もそのまま更新し続けられる個人サイトとして設計しています。
-            </p>
+            <h2 id="about-title">開発方針</h2>
+            <p class="lead">作るときに実際に決めていること．</p>
             <ul class="focus-list" aria-label="関心領域">
               {site.focusAreas.map((area) => <li>{area}</li>)}
             </ul>
@@ -180,9 +346,9 @@ const avatarUrl = `https://github.com/${site.handle}.png?size=480`;
       <section class="page-shell section" id="contact" aria-labelledby="contact-title">
         <div class="contact-panel">
           <div>
-            <h2 id="contact-title">連絡先</h2>
+            <h2 id="contact-title">連絡</h2>
             <p>
-              作品やコードを見てもらう入口として、GitHub と連絡先をここに集約しています。肩書きや連絡先は JSON だけで差し替えできます。
+              コードと制作物は GitHub に集約しています．連絡はメールからお願いします．
             </p>
           </div>
           <div class="contact-actions">
@@ -192,13 +358,18 @@ const avatarUrl = `https://github.com/${site.handle}.png?size=480`;
                 <a class="button secondary" href={site.contactUrl}>{site.contactLabel}</a>
               ) : null
             }
+            {
+              site.resumeUrl && site.resumeLabel ? (
+                <a class="button secondary" href={site.resumeUrl} target="_blank" rel="noreferrer">{site.resumeLabel}</a>
+              ) : null
+            }
           </div>
         </div>
       </section>
     </main>
 
     <footer class="page-shell site-footer">
-      <span>表示内容は src/data/site.json と src/data/projects.json から更新できます。</span>
+      <span>{site.name}</span>
     </footer>
     <script>
       const openButtons = document.querySelectorAll("[data-dialog-open]");
