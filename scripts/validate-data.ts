@@ -2,8 +2,10 @@ import { ZodError } from "zod";
 import { validateLocalData } from "../src/lib/data";
 
 try {
-  const { site, projects } = validateLocalData();
-  console.log(`Data OK: ${site.name}, ${projects.length} project(s)`);
+  const data = validateLocalData();
+  console.log(
+    `Data OK: ${data.profile.name}, ${data.skills.length} skill(s), ${data.experiences.length} experience(s)`
+  );
 } catch (error) {
   if (error instanceof ZodError) {
     console.error("Data validation failed:");

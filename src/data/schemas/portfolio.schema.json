@@ -1,0 +1,205 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Portfolio data",
+  "type": "object",
+  "required": ["profile", "skills", "fitlog", "experiences", "research", "otherProjects"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "profile": {
+      "type": "object",
+      "required": [
+        "name",
+        "handle",
+        "affiliation",
+        "grade",
+        "major",
+        "desiredRoles",
+        "strengths",
+        "headline",
+        "summary",
+        "githubUrl",
+        "contactUrl",
+        "fitlogUrl"
+      ],
+      "properties": {
+        "name": { "$ref": "#/$defs/text" },
+        "handle": { "$ref": "#/$defs/text" },
+        "affiliation": { "$ref": "#/$defs/text" },
+        "grade": { "$ref": "#/$defs/text" },
+        "major": { "$ref": "#/$defs/text" },
+        "headline": { "$ref": "#/$defs/text" },
+        "summary": { "$ref": "#/$defs/text" },
+        "desiredRoles": { "$ref": "#/$defs/textList" },
+        "strengths": { "$ref": "#/$defs/textList" },
+        "githubUrl": { "type": "string", "format": "uri" },
+        "contactUrl": { "type": "string", "pattern": "^mailto:" },
+        "fitlogUrl": { "type": "string", "format": "uri" }
+      }
+    },
+    "skills": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/skill" } },
+    "fitlog": { "$ref": "#/$defs/fitlog" },
+    "experiences": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": { "$ref": "#/$defs/experience" }
+    },
+    "research": { "$ref": "#/$defs/research" },
+    "otherProjects": { "type": "array", "items": { "$ref": "#/$defs/project" } }
+  },
+  "$defs": {
+    "text": { "type": "string", "minLength": 1 },
+    "textList": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/text" } },
+    "imageList": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["src", "alt"],
+        "properties": {
+          "src": { "$ref": "#/$defs/text" },
+          "alt": { "$ref": "#/$defs/text" },
+          "caption": { "$ref": "#/$defs/text" }
+        }
+      }
+    },
+    "skill": {
+      "type": "object",
+      "required": ["name", "category", "usage", "experienceType"],
+      "properties": {
+        "name": { "$ref": "#/$defs/text" },
+        "category": { "$ref": "#/$defs/text" },
+        "usage": { "$ref": "#/$defs/text" },
+        "experienceType": { "$ref": "#/$defs/text" }
+      }
+    },
+    "choice": {
+      "type": "object",
+      "required": ["name", "reason"],
+      "properties": { "name": { "$ref": "#/$defs/text" }, "reason": { "$ref": "#/$defs/text" } }
+    },
+    "problem": {
+      "type": "object",
+      "required": ["problem", "cause", "alternatives", "decision", "result", "nextStep"],
+      "properties": {
+        "problem": { "$ref": "#/$defs/text" },
+        "cause": { "$ref": "#/$defs/text" },
+        "alternatives": { "$ref": "#/$defs/textList" },
+        "decision": { "$ref": "#/$defs/text" },
+        "result": { "$ref": "#/$defs/text" },
+        "nextStep": { "$ref": "#/$defs/text" }
+      }
+    },
+    "fitlog": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "summary",
+        "background",
+        "liveUrl",
+        "repo",
+        "role",
+        "features",
+        "technologyChoices",
+        "architecture",
+        "apiAreas",
+        "apiTodo",
+        "ingenuity",
+        "problemSolving",
+        "improvements",
+        "images"
+      ],
+      "properties": {
+        "id": { "const": "fitlog" },
+        "title": { "$ref": "#/$defs/text" },
+        "summary": { "$ref": "#/$defs/text" },
+        "background": { "$ref": "#/$defs/text" },
+        "liveUrl": { "type": "string", "format": "uri" },
+        "repo": { "type": "string", "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$" },
+        "role": { "$ref": "#/$defs/text" },
+        "features": { "$ref": "#/$defs/textList" },
+        "technologyChoices": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/choice" } },
+        "architecture": { "$ref": "#/$defs/textList" },
+        "apiAreas": { "$ref": "#/$defs/textList" },
+        "apiTodo": { "$ref": "#/$defs/text" },
+        "ingenuity": { "$ref": "#/$defs/textList" },
+        "problemSolving": { "$ref": "#/$defs/problem" },
+        "improvements": { "$ref": "#/$defs/textList" },
+        "images": { "$ref": "#/$defs/imageList" }
+      }
+    },
+    "experience": {
+      "type": "object",
+      "required": [
+        "id",
+        "organization",
+        "period",
+        "role",
+        "summary",
+        "work",
+        "team",
+        "decisions",
+        "learning",
+        "disclosure"
+      ],
+      "properties": {
+        "id": { "enum": ["sprix", "nutmeg"] },
+        "organization": { "$ref": "#/$defs/text" },
+        "period": { "$ref": "#/$defs/text" },
+        "role": { "$ref": "#/$defs/text" },
+        "summary": { "$ref": "#/$defs/text" },
+        "work": { "$ref": "#/$defs/textList" },
+        "team": { "$ref": "#/$defs/text" },
+        "decisions": { "$ref": "#/$defs/textList" },
+        "learning": { "$ref": "#/$defs/text" },
+        "disclosure": { "$ref": "#/$defs/text" }
+      }
+    },
+    "research": {
+      "type": "object",
+      "required": ["title", "background", "purpose", "flow", "questions"],
+      "properties": {
+        "title": { "$ref": "#/$defs/text" },
+        "background": { "$ref": "#/$defs/text" },
+        "purpose": { "$ref": "#/$defs/text" },
+        "flow": { "$ref": "#/$defs/textList" },
+        "questions": { "$ref": "#/$defs/textList" }
+      }
+    },
+    "project": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "summary",
+        "background",
+        "technologies",
+        "period",
+        "developmentType",
+        "role",
+        "repo",
+        "liveUrl",
+        "ingenuity",
+        "challenge",
+        "nextStep",
+        "images"
+      ],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+        "title": { "$ref": "#/$defs/text" },
+        "summary": { "$ref": "#/$defs/text" },
+        "background": { "$ref": "#/$defs/text" },
+        "technologies": { "$ref": "#/$defs/textList" },
+        "period": { "$ref": "#/$defs/text" },
+        "developmentType": { "$ref": "#/$defs/text" },
+        "role": { "$ref": "#/$defs/text" },
+        "repo": { "type": "string", "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$" },
+        "liveUrl": { "type": ["string", "null"], "format": "uri" },
+        "ingenuity": { "$ref": "#/$defs/text" },
+        "challenge": { "$ref": "#/$defs/text" },
+        "nextStep": { "$ref": "#/$defs/text" },
+        "images": { "$ref": "#/$defs/imageList" }
+      }
+    }
+  }
+}

@@ -1,0 +1,273 @@
+{
+  "$schema": "./schemas/portfolio.schema.json",
+  "profile": {
+    "name": "本間 三暉",
+    "handle": "jPurin-gg",
+    "affiliation": "長岡技術科学大学大学院",
+    "grade": "修士1年",
+    "major": "情報・経営システム工学分野",
+    "desiredRoles": ["バックエンドエンジニア", "インフラエンジニア"],
+    "strengths": ["Webアプリケーション開発", "バックエンド開発", "インフラ構築・運用"],
+    "headline": "作って終わらせず，使える状態を運用する．",
+    "summary": "長岡技術科学大学大学院で情報・経営システム工学を専攻しています．バックエンド・インフラ領域を中心に，Webアプリケーションの設計，開発，運用を経験しています．株式会社SPRIXで約5年間の開発アルバイトを行っているほか，学園祭実行委員会ではWebシステムのインフラ構築・運用を担当しています．",
+    "githubUrl": "https://github.com/jPurin-gg",
+    "contactUrl": "mailto:24.m.honma.nutfes@gmail.com",
+    "fitlogUrl": "https://fitlog.purin.blog"
+  },
+  "skills": [
+    {
+      "name": "Go",
+      "category": "言語",
+      "usage": "FitLogのREST API開発で使用",
+      "experienceType": "個人開発で使用"
+    },
+    {
+      "name": "TypeScript",
+      "category": "言語",
+      "usage": "FitLogとOTSUGEのフロントエンド開発で使用",
+      "experienceType": "個人開発で使用"
+    },
+    {
+      "name": "JavaScript",
+      "category": "言語",
+      "usage": "Webアプリケーション開発で使用",
+      "experienceType": "使用経験あり"
+    },
+    {
+      "name": "PHP",
+      "category": "言語",
+      "usage": "使用した業務・制作の詳細は整理中",
+      "experienceType": "使用経験あり"
+    },
+    {
+      "name": "Python",
+      "category": "言語",
+      "usage": "授業・研究で使用",
+      "experienceType": "授業・研究で使用"
+    },
+    {
+      "name": "SQL",
+      "category": "言語",
+      "usage": "PostgreSQLとMySQLを使うデータ操作で使用",
+      "experienceType": "個人開発で使用"
+    },
+    { "name": "C", "category": "言語", "usage": "授業で使用", "experienceType": "授業・研究で使用" },
+    { "name": "C++", "category": "言語", "usage": "授業で使用", "experienceType": "授業・研究で使用" },
+    {
+      "name": "Next.js",
+      "category": "フレームワーク",
+      "usage": "FitLogとOTSUGEの画面開発・ルーティングで使用",
+      "experienceType": "個人開発で使用"
+    },
+    {
+      "name": "Laravel",
+      "category": "フレームワーク",
+      "usage": "使用した業務・制作の詳細は整理中",
+      "experienceType": "使用経験あり"
+    },
+    {
+      "name": "Vue.js",
+      "category": "フレームワーク",
+      "usage": "使用した業務・制作の詳細は整理中",
+      "experienceType": "使用経験あり"
+    },
+    {
+      "name": "PostgreSQL",
+      "category": "データベース",
+      "usage": "FitLogのユーザー，種目，トレーニング記録の管理で使用",
+      "experienceType": "個人開発で使用"
+    },
+    {
+      "name": "MySQL",
+      "category": "データベース",
+      "usage": "使用した業務・制作の詳細は整理中",
+      "experienceType": "使用経験あり"
+    },
+    {
+      "name": "Docker",
+      "category": "インフラ・開発環境",
+      "usage": "アプリケーションとデータベースの実行環境構築で使用",
+      "experienceType": "個人開発で使用"
+    },
+    {
+      "name": "Linux",
+      "category": "インフラ・開発環境",
+      "usage": "自宅サーバーとオンプレミスサーバーの運用で使用",
+      "experienceType": "運用で使用"
+    },
+    {
+      "name": "Cloudflare Tunnel",
+      "category": "インフラ・開発環境",
+      "usage": "自宅サーバーのポートを直接開けずにFitLogをHTTPS公開",
+      "experienceType": "運用で使用"
+    },
+    {
+      "name": "Cloudflare Pages",
+      "category": "インフラ・開発環境",
+      "usage": "NUTMEGのWebサイト公開で使用",
+      "experienceType": "チーム開発で使用"
+    },
+    {
+      "name": "Cloudflare Zero Trust",
+      "category": "インフラ・開発環境",
+      "usage": "GitHubログインを使ったアクセス制御で使用",
+      "experienceType": "チーム運用で使用"
+    },
+    {
+      "name": "GitHub / GitHub Actions",
+      "category": "インフラ・開発環境",
+      "usage": "コード管理と自動化で使用",
+      "experienceType": "個人・チーム開発で使用"
+    }
+  ],
+  "fitlog": {
+    "id": "fitlog",
+    "title": "FitLog",
+    "summary": "筋力トレーニングの記録と種目を管理するWebアプリケーションです．",
+    "background": "トレーニング中に過去の重量や回数を素早く確認しにくいと感じたことから開発しました．少ない操作で記録でき，よく使う種目へすぐアクセスできることを重視しています．",
+    "liveUrl": "https://fitlog.purin.blog",
+    "repo": "jPurin-gg/fitlog",
+    "role": "設計 / フロントエンド / API / データベース / 公開・運用",
+    "features": [
+      "ユーザー登録・ログイン",
+      "トレーニング記録",
+      "過去の記録の確認",
+      "種目ごとの履歴確認",
+      "最近使用した種目の表示",
+      "お気に入り種目の登録",
+      "スマートフォン向け表示"
+    ],
+    "technologyChoices": [
+      {
+        "name": "Go",
+        "reason": "バックエンドとフロントエンドを分離し，API設計とバックエンド開発を実践するため"
+      },
+      { "name": "Next.js", "reason": "画面開発とルーティングを効率的に行うため" },
+      {
+        "name": "PostgreSQL",
+        "reason": "ユーザー，種目，トレーニング記録の関係をリレーショナルモデルで管理するため"
+      },
+      { "name": "Docker", "reason": "開発環境と実行環境を統一し，再現可能にするため" },
+      {
+        "name": "Cloudflare Tunnel",
+        "reason": "自宅サーバーのポートを直接公開せず，HTTPSでサービスを公開するため"
+      }
+    ],
+    "architecture": [
+      "利用者",
+      "Cloudflare",
+      "Cloudflare Tunnel",
+      "自宅サーバー",
+      "Next.js / Go API / PostgreSQL",
+      "Docker"
+    ],
+    "apiAreas": ["認証", "トレーニング記録", "種目と履歴"],
+    "apiTodo": "公開可能な代表APIのパスとリクエスト例は整理中です．",
+    "ingenuity": [
+      "トレーニング中でも少ない操作で記録できるUI",
+      "最近使った種目とお気に入りへの短い導線",
+      "フロントエンドとAPIの分離",
+      "Dockerによる環境の再現性",
+      "自宅サーバーでの継続運用"
+    ],
+    "problemSolving": {
+      "problem": "自宅サーバーからサービスを公開する必要がありました．",
+      "cause": "ルーターのポートを直接開放する方法にはセキュリティ面の不安がありました．",
+      "alternatives": ["クラウドへの移行", "VPNの利用", "ルーターのポート開放", "Cloudflare Tunnel"],
+      "decision": "外部から自宅への着信ポートを開けずに済むCloudflare Tunnelを採用しました．",
+      "result": "自宅サーバーのポートを直接公開せず，HTTPSでサービスを公開できる構成にしました．",
+      "nextStep": "監視，バックアップ，障害時の復旧手順をより明確にする予定です．"
+    },
+    "improvements": [
+      "監視とアラートの整備",
+      "データのバックアップと復旧手順の整備",
+      "実際の利用を通じた入力導線の改善"
+    ],
+    "images": []
+  },
+  "experiences": [
+    {
+      "id": "sprix",
+      "organization": "株式会社SPRIX",
+      "period": "約5年間",
+      "role": "開発アルバイト",
+      "summary": "長期間運用されている社内Webアプリケーションとタイピング大会用システムの改修・保守，新機能開発に参加しています．",
+      "work": [
+        "社内Webアプリケーションの改修・保守",
+        "新規機能開発",
+        "タイピング大会用Webサイト・Webアプリケーションの改修",
+        "既存コードの調査とコードレビュー"
+      ],
+      "team": "デザイナー，アルバイトエンジニア，他大学の学生とのチーム開発",
+      "decisions": [
+        "既存仕様と既存コードを理解してから改修する",
+        "利用者への影響を考慮する",
+        "他職種・他の開発者と認識を合わせる",
+        "実装だけでなく保守性と運用を考える"
+      ],
+      "learning": "新規実装とは異なり，現在の利用者と既存仕様を守りながら変更することの重要性を学びました．",
+      "disclosure": "守秘義務に配慮し，具体的な顧客情報，内部仕様，ソースコードは掲載していません．"
+    },
+    {
+      "id": "nutmeg",
+      "organization": "NUTMEG",
+      "period": "前年度インフラ部門長 / 現在テックリード",
+      "role": "インフラ構築・運用 / 技術的意思決定 / 知識共有",
+      "summary": "長岡技術科大学の学園祭実行委員会情報局で，複数人が開発・利用するWebシステムの公開と運用を担当しています．",
+      "work": [
+        "オンプレミスサーバーの管理",
+        "Cloudflare PagesによるWebサイト公開",
+        "DNSとCloudflare Zero Trustの設定",
+        "GitHubログインを利用したアクセス制御",
+        "障害発生時の対応",
+        "後輩への知識共有"
+      ],
+      "team": "学園祭実行委員会のメンバーと開発・運用し，大学側とも調整",
+      "decisions": [
+        "大学側と調整し，部室へ有線ネットワークを導入",
+        "アクセス範囲に応じたCloudflareの設定",
+        "チーム全体の技術的な意思決定",
+        "後輩が運用を継続できるよう知識を共有"
+      ],
+      "learning": "技術の選定だけでなく，大学やメンバーと調整し，本番環境に責任を持つ必要があることを学びました．",
+      "disclosure": "公開可能な構成と担当範囲のみを掲載しています．"
+    }
+  ],
+  "research": {
+    "title": "大規模言語モデルと動画生成AIを活用した英語語彙学習支援",
+    "background": "英語が苦手な工学系学生にとって，英単語を文字情報だけで暗記することは負担が大きく，定着しにくいという課題があります．",
+    "purpose": "英単語の意味や例文を短い動画として提示し，映像とエピソード記憶を結び付けることで，語彙の定着を支援することを目指しています．",
+    "flow": [
+      "LLMによる例文生成",
+      "動画生成用プロンプト作成",
+      "動画生成AIによる短い動画の生成",
+      "意味・例文・動画の提示",
+      "想起テストによる復習",
+      "実験群と統制群の比較"
+    ],
+    "questions": [
+      "抽象的な単語をどのように映像化するか",
+      "生成される例文や動画の品質",
+      "動画の長さと認知負荷",
+      "学習者の嗜好に合わせた個別化"
+    ]
+  },
+  "otherProjects": [
+    {
+      "id": "otsuge",
+      "title": "OTSUGE",
+      "summary": "ランダムなタイミングで購読者へWeb Push通知を送るPWAです．",
+      "background": "通知の登録，配信，スケジュール管理を分けて運用できる構成を検証しています．",
+      "technologies": ["TypeScript", "Next.js", "Web Push", "Docker", "PostgreSQL"],
+      "period": "継続開発",
+      "developmentType": "個人開発",
+      "role": "設計 / 実装 / 運用",
+      "repo": "jPurin-gg/OTSUGE",
+      "liveUrl": null,
+      "ingenuity": "API，データベース，CronをDocker Composeで分離",
+      "challenge": "登録情報，配信タイミング，管理操作の責務分割",
+      "nextStep": "継続運用を通じた安定性の検証",
+      "images": []
+    }
+  ]
+}

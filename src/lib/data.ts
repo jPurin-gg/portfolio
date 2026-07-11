@@ -1,155 +1,155 @@
 import { z } from "zod";
-import siteJson from "../data/site.json";
-import projectsJson from "../data/projects.json";
+import portfolioJson from "../data/portfolio.json";
 import { fetchRepoMetadata } from "./github";
 
-const strengthSchema = z.object({
-  title: z.string().min(1),
-  body: z.string().min(1)
+const nonEmpty = z.string().min(1);
+
+const profileSchema = z.object({
+  name: nonEmpty,
+  handle: nonEmpty,
+  affiliation: nonEmpty,
+  grade: nonEmpty,
+  major: nonEmpty,
+  desiredRoles: z.array(nonEmpty).min(1),
+  strengths: z.array(nonEmpty).min(1),
+  headline: nonEmpty,
+  summary: nonEmpty,
+  githubUrl: z.string().url(),
+  contactUrl: z.string().regex(/^mailto:\S+$/),
+  fitlogUrl: z.string().url()
 });
 
-const timelineItemSchema = z.object({
-  period: z.string().min(1),
-  title: z.string().min(1),
-  organization: z.string().min(1).optional(),
-  body: z.string().min(1)
+const skillSchema = z.object({
+  name: nonEmpty,
+  category: nonEmpty,
+  usage: nonEmpty,
+  experienceType: nonEmpty
+});
+
+const problemSolvingSchema = z.object({
+  problem: nonEmpty,
+  cause: nonEmpty,
+  alternatives: z.array(nonEmpty).min(2),
+  decision: nonEmpty,
+  result: nonEmpty,
+  nextStep: nonEmpty
+});
+
+const fitlogSchema = z.object({
+  id: z.literal("fitlog"),
+  title: nonEmpty,
+  summary: nonEmpty,
+  background: nonEmpty,
+  liveUrl: z.string().url(),
+  repo: z.string().regex(/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/),
+  role: nonEmpty,
+  features: z.array(nonEmpty).min(1),
+  technologyChoices: z.array(z.object({ name: nonEmpty, reason: nonEmpty })).min(1),
+  architecture: z.array(nonEmpty).min(3),
+  apiAreas: z.array(nonEmpty).min(1),
+  apiTodo: nonEmpty,
+  ingenuity: z.array(nonEmpty).min(1),
+  problemSolving: problemSolvingSchema,
+  improvements: z.array(nonEmpty).min(1),
+  images: z.array(z.object({ src: nonEmpty, alt: nonEmpty, caption: nonEmpty.optional() }))
+});
+
+const experienceSchema = z.object({
+  id: z.enum(["sprix", "nutmeg"]),
+  organization: nonEmpty,
+  period: nonEmpty,
+  role: nonEmpty,
+  summary: nonEmpty,
+  work: z.array(nonEmpty).min(1),
+  team: nonEmpty,
+  decisions: z.array(nonEmpty).min(1),
+  learning: nonEmpty,
+  disclosure: nonEmpty
 });
 
 const researchSchema = z.object({
-  title: z.string().min(1),
-  summary: z.string().min(1),
-  keywords: z.array(z.string().min(1)).default([])
+  title: nonEmpty,
+  background: nonEmpty,
+  purpose: nonEmpty,
+  flow: z.array(nonEmpty).min(1),
+  questions: z.array(nonEmpty).min(1)
 });
 
-const skillGroupSchema = z.object({
-  title: z.string().min(1),
-  items: z.array(z.string().min(1)).min(1)
-});
-
-const profileFactSchema = z.object({
-  label: z.string().min(1),
-  value: z.string().min(1)
-});
-
-const siteSchema = z.object({
-  $schema: z.string().optional(),
-  name: z.string().min(1),
-  handle: z.string().min(1),
-  role: z.string().min(1),
-  headline: z.string().min(1),
-  status: z.string().min(1),
-  intro: z.string().min(1),
-  location: z.string().optional(),
-  githubUrl: z.string().url(),
-  contactUrl: z.string().min(1).optional(),
-  contactLabel: z.string().min(1).optional(),
-  resumeUrl: z.union([z.string().url(), z.string().regex(/^\/\S+$/)]).nullable().default(null),
-  resumeLabel: z.string().min(1).optional(),
-  focusAreas: z.array(z.string().min(1)).min(1),
-  profileFacts: z.array(profileFactSchema).default([]),
-  research: researchSchema.optional(),
-  skillGroups: z.array(skillGroupSchema).default([]),
-  timeline: z.array(timelineItemSchema).default([]),
-  strengths: z.array(strengthSchema).min(1)
-});
-
-const projectImageSchema = z.object({
-  src: z.string().regex(/^\/projects\/[a-z0-9][a-z0-9-]*\/\S+$/),
-  alt: z.string().min(1),
-  caption: z.string().min(1).optional()
-});
-
-const projectCaseStudySchema = z.object({
-  challenge: z.string().min(1),
-  implementation: z.string().min(1),
-  outcome: z.string().min(1)
-});
-
-const projectSchema = z.object({
+const otherProjectSchema = z.object({
   id: z.string().regex(/^[a-z0-9][a-z0-9-]*$/),
-  title: z.string().min(1),
-  summary: z.string().min(1),
+  title: nonEmpty,
+  summary: nonEmpty,
+  background: nonEmpty,
+  technologies: z.array(nonEmpty).min(1),
+  period: nonEmpty,
+  developmentType: nonEmpty,
+  role: nonEmpty,
   repo: z.string().regex(/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/),
   liveUrl: z.string().url().nullable(),
-  tags: z.array(z.string().min(1)).min(1),
-  role: z.string().min(1),
-  period: z.string().min(1),
-  status: z.string().min(1),
-  primary: z.boolean().default(false),
-  images: z.array(projectImageSchema).default([]),
-  caseStudy: projectCaseStudySchema,
-  order: z.number(),
-  featured: z.boolean(),
-  draft: z.boolean()
+  ingenuity: nonEmpty,
+  challenge: nonEmpty,
+  nextStep: nonEmpty,
+  images: z.array(z.object({ src: nonEmpty, alt: nonEmpty, caption: nonEmpty.optional() }))
 });
 
-const projectsSchema = z
+export const portfolioSchema = z
   .object({
-    $schema: z.string().optional(),
-    projects: z.array(projectSchema)
+    profile: profileSchema,
+    skills: z.array(skillSchema).min(1),
+    fitlog: fitlogSchema,
+    experiences: z.array(experienceSchema).length(2),
+    research: researchSchema,
+    otherProjects: z.array(otherProjectSchema)
   })
-  .superRefine(({ projects }, context) => {
-    const primaryProjects = projects.filter((project) => project.primary);
-
-    if (primaryProjects.length > 1) {
+  .superRefine((data, context) => {
+    const ids = [
+      data.fitlog.id,
+      ...data.experiences.map(({ id }) => id),
+      ...data.otherProjects.map(({ id }) => id)
+    ];
+    if (new Set(ids).size !== ids.length) {
       context.addIssue({
         code: z.ZodIssueCode.custom,
-        path: ["projects"],
-        message: "primary を true にできる作品は1件までです"
+        path: ["otherProjects"],
+        message: "IDが重複しています"
+      });
+    }
+    if (data.profile.fitlogUrl !== data.fitlog.liveUrl) {
+      context.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["profile", "fitlogUrl"],
+        message: "FitLogのURLが一致していません"
       });
     }
   });
 
-export type SiteData = z.infer<typeof siteSchema>;
-export type ProjectData = z.infer<typeof projectSchema>;
+export type PortfolioData = z.infer<typeof portfolioSchema>;
+export type ExperienceData = z.infer<typeof experienceSchema>;
+export type OtherProjectData = z.infer<typeof otherProjectSchema>;
 
-export type EnrichedProject = ProjectData & {
-  githubUrl: string;
-  githubDescription: string | null;
-  githubReadmeExcerpt: string | null;
-  githubLanguage: string | null;
-  githubTopics: string[];
-  githubUpdatedAt: string | null;
-  metadataAvailable: boolean;
-};
-
-export function loadSiteData(): SiteData {
-  return siteSchema.parse(siteJson);
-}
-
-export function loadProjectData(): ProjectData[] {
-  return projectsSchema.parse(projectsJson).projects;
-}
-
-export function validateLocalData() {
-  return {
-    site: loadSiteData(),
-    projects: loadProjectData()
-  };
+export function validateLocalData(): PortfolioData {
+  return portfolioSchema.parse(portfolioJson);
 }
 
 export async function getPortfolioData() {
-  const site = loadSiteData();
-  const projects = loadProjectData()
-    .filter((project) => project.featured && !project.draft)
-    .sort((a, b) => Number(b.primary) - Number(a.primary) || a.order - b.order);
+  const portfolio = validateLocalData();
+  const [fitlogMetadata, ...projectMetadata] = await Promise.all([
+    fetchRepoMetadata(portfolio.fitlog.repo),
+    ...portfolio.otherProjects.map((project) => fetchRepoMetadata(project.repo))
+  ]);
 
-  const enrichedProjects = await Promise.all(
-    projects.map(async (project) => {
-      const metadata = await fetchRepoMetadata(project.repo);
-
-      return {
-        ...project,
-        githubUrl: metadata?.htmlUrl ?? `https://github.com/${project.repo}`,
-        githubDescription: metadata?.description ?? null,
-        githubReadmeExcerpt: metadata?.readmeExcerpt ?? null,
-        githubLanguage: metadata?.language ?? null,
-        githubTopics: metadata?.topics ?? [],
-        githubUpdatedAt: metadata?.updatedAt ?? null,
-        metadataAvailable: Boolean(metadata)
-      } satisfies EnrichedProject;
-    })
-  );
-
-  return { site, projects: enrichedProjects };
+  return {
+    ...portfolio,
+    fitlog: {
+      ...portfolio.fitlog,
+      githubUrl: fitlogMetadata?.htmlUrl ?? `https://github.com/${portfolio.fitlog.repo}`,
+      githubUpdatedAt: fitlogMetadata?.updatedAt ?? null
+    },
+    otherProjects: portfolio.otherProjects.map((project, index) => ({
+      ...project,
+      githubUrl: projectMetadata[index]?.htmlUrl ?? `https://github.com/${project.repo}`,
+      githubLanguage: projectMetadata[index]?.language ?? null,
+      githubUpdatedAt: projectMetadata[index]?.updatedAt ?? null
+    }))
+  };
 }
