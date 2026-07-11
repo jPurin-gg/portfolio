@@ -55,7 +55,7 @@ const fitlogSchema = z.object({
 });
 
 const experienceSchema = z.object({
-  id: z.enum(["sprix", "nutmeg"]),
+  id: z.literal("nutmeg"),
   organization: nonEmpty,
   period: nonEmpty,
   role: nonEmpty,
@@ -65,6 +65,17 @@ const experienceSchema = z.object({
   decisions: z.array(nonEmpty).min(1),
   learning: nonEmpty,
   disclosure: nonEmpty
+});
+
+const workExperienceSchema = z.object({
+  id: z.string().regex(/^[a-z0-9][a-z0-9-]*$/),
+  organization: nonEmpty,
+  type: nonEmpty,
+  period: nonEmpty,
+  summary: nonEmpty,
+  highlights: z.array(nonEmpty).min(1),
+  technologies: z.array(nonEmpty).default([]),
+  url: z.string().url().nullable().default(null)
 });
 
 const researchSchema = z.object({
@@ -97,20 +108,22 @@ export const portfolioSchema = z
     profile: profileSchema,
     skills: z.array(skillSchema).min(1),
     fitlog: fitlogSchema,
-    experiences: z.array(experienceSchema).length(2),
+    workExperiences: z.array(workExperienceSchema).min(1),
+    experiences: z.array(experienceSchema).min(1),
     research: researchSchema,
     otherProjects: z.array(otherProjectSchema)
   })
   .superRefine((data, context) => {
     const ids = [
       data.fitlog.id,
+      ...data.workExperiences.map(({ id }) => id),
       ...data.experiences.map(({ id }) => id),
       ...data.otherProjects.map(({ id }) => id)
     ];
     if (new Set(ids).size !== ids.length) {
       context.addIssue({
         code: z.ZodIssueCode.custom,
-        path: ["otherProjects"],
+        path: ["workExperiences"],
         message: "IDが重複しています"
       });
     }
@@ -125,6 +138,7 @@ export const portfolioSchema = z
 
 export type PortfolioData = z.infer<typeof portfolioSchema>;
 export type ExperienceData = z.infer<typeof experienceSchema>;
+export type WorkExperienceData = z.infer<typeof workExperienceSchema>;
 export type OtherProjectData = z.infer<typeof otherProjectSchema>;
 
 export function validateLocalData(): PortfolioData {

@@ -1,5 +1,5 @@
 import { ArchitectureDiagram } from "./ArchitectureDiagram";
-import type { ExperienceData, PortfolioData } from "@/lib/data";
+import type { ExperienceData, PortfolioData, WorkExperienceData } from "@/lib/data";
 
 type Profile = PortfolioData["profile"];
 type Skill = PortfolioData["skills"][number];
@@ -31,11 +31,14 @@ export function About({ profile }: { profile: Profile }) {
     <section className="page-shell section concise-about" id="about" aria-labelledby="about-title">
       <h2 id="about-title">本間 三暉</h2>
       <div>
-        <p className="large-copy">{profile.summary}</p>
+        <p className="large-copy">
+          {profile.affiliation}で{profile.major}を専攻しています．
+          バックエンドとインフラを中心に，Webアプリの開発・運用に取り組んでいます．
+        </p>
         <p className="short-facts">
-          {profile.affiliation} {profile.grade}
+          {profile.grade} / {profile.desiredRoles.join(" / ")} 志望
           <br />
-          {profile.major}
+          {profile.strengths.join(" / ")}
         </p>
       </div>
     </section>
@@ -43,36 +46,34 @@ export function About({ profile }: { profile: Profile }) {
 }
 
 export function SkillList({ skills }: { skills: Skill[] }) {
-  const categories = Array.from(new Set(skills.map(({ category }) => category)));
-  const highlights = skills.filter(({ name }) =>
-    ["Go", "TypeScript", "Next.js", "PostgreSQL", "Docker", "Linux", "Cloudflare Tunnel"].includes(name)
-  );
+  const primaryNames = [
+    "Go",
+    "TypeScript",
+    "Next.js",
+    "PostgreSQL",
+    "Docker",
+    "Linux",
+    "Cloudflare Tunnel",
+    "GitHub / GitHub Actions"
+  ];
+  const primary = skills.filter(({ name }) => primaryNames.includes(name));
+  const others = skills.filter(({ name }) => !primaryNames.includes(name));
   return (
-    <section className="page-shell section compact-section" id="skills" aria-labelledby="skills-title">
-      <h2 id="skills-title">技術</h2>
-      <div>
-        <div className="skill-summary">
-          {categories.map((category) => (
-            <p key={category}>
-              <strong>{category}</strong>
-              {skills
-                .filter((skill) => skill.category === category)
-                .map(({ name }) => name)
-                .join(" / ")}
-            </p>
-          ))}
-        </div>
-        <details className="disclosure-panel">
-          <summary>主な使用実績</summary>
-          <div className="compact-details">
-            {highlights.map((skill) => (
-              <p key={skill.name}>
-                <strong>{skill.name}</strong>
-                <span>{skill.usage}</span>
-              </p>
-            ))}
-          </div>
-        </details>
+    <section className="page-shell section simple-section" id="skills" aria-labelledby="skills-title">
+      <header>
+        <h2 id="skills-title">技術スタック</h2>
+      </header>
+      <div className="stack-list">
+        {primary.map((skill) => (
+          <p key={skill.name}>
+            <strong>{skill.name}</strong>
+            <span>{skill.usage}</span>
+          </p>
+        ))}
+        <p className="other-stack">
+          <strong>その他の使用経験</strong>
+          <span>{others.map(({ name }) => name).join(" / ")}</span>
+        </p>
       </div>
     </section>
   );
@@ -230,6 +231,146 @@ export function Contact({ profile }: { profile: Profile }) {
             FitLog
           </a>
         </div>
+      </div>
+    </section>
+  );
+}
+
+type EnrichedProject = PortfolioData["otherProjects"][number] & {
+  githubUrl: string;
+  githubLanguage: string | null;
+  githubUpdatedAt: string | null;
+};
+
+export function TechnicalWork({
+  fitlog,
+  nutmeg,
+  projects
+}: {
+  fitlog: FitLog;
+  nutmeg: ExperienceData;
+  projects: EnrichedProject[];
+}) {
+  return (
+    <section className="page-shell section simple-section" id="work" aria-labelledby="work-title">
+      <header>
+        <h2 id="work-title">技術的にやってきたこと</h2>
+        <p>Webアプリ開発と，公開・運用環境の構築を中心に経験しています．</p>
+      </header>
+      <div className="work-list">
+        <article>
+          <div>
+            <p className="code-label">個人開発</p>
+            <h3>FitLog</h3>
+          </div>
+          <div>
+            <p>
+              {fitlog.summary} Next.js，Go，PostgreSQL，Dockerで構築し，Cloudflare
+              Tunnel経由で自宅サーバーから公開しています．
+            </p>
+            <div className="inline-links">
+              <a href={fitlog.liveUrl} target="_blank" rel="noreferrer">
+                公開サイト
+              </a>
+              <a href={fitlog.githubUrl} target="_blank" rel="noreferrer">
+                GitHub
+              </a>
+            </div>
+          </div>
+        </article>
+        <article>
+          <div>
+            <p className="code-label">チーム開発・運用</p>
+            <h3>NUTMEG</h3>
+          </div>
+          <p>{nutmeg.summary} オンプレミスサーバー，DNS，Cloudflare，アクセス制御を担当しています．</p>
+        </article>
+        {projects.map((project) => (
+          <article key={project.id}>
+            <div>
+              <p className="code-label">{project.developmentType}</p>
+              <h3>{project.title}</h3>
+            </div>
+            <div>
+              <p>
+                {project.summary} {project.ingenuity}しています．
+              </p>
+              <div className="inline-links">
+                <a href={project.githubUrl} target="_blank" rel="noreferrer">
+                  GitHub
+                </a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+export function Education({ profile, research }: { profile: Profile; research: ResearchData }) {
+  return (
+    <section className="page-shell section simple-section" id="education" aria-labelledby="education-title">
+      <header>
+        <h2 id="education-title">学歴・研究</h2>
+      </header>
+      <div className="timeline-simple">
+        <article>
+          <p className="code-label">現在</p>
+          <div>
+            <h3>
+              {profile.affiliation} {profile.grade}
+            </h3>
+            <p>{profile.major}を専攻しています．</p>
+          </div>
+        </article>
+        <article>
+          <p className="code-label">研究</p>
+          <div>
+            <h3>{research.title}</h3>
+            <p>{research.purpose}</p>
+          </div>
+        </article>
+      </div>
+    </section>
+  );
+}
+
+export function WorkHistory({ experiences }: { experiences: WorkExperienceData[] }) {
+  return (
+    <section className="page-shell section simple-section" id="experience" aria-labelledby="experience-title">
+      <header>
+        <h2 id="experience-title">就業・インターン経験</h2>
+        <p>アルバイトやインターンなど，組織で開発に参加した経験です．</p>
+      </header>
+      <div className="history-list">
+        {experiences.map((experience) => (
+          <article className="history-item" key={experience.id}>
+            <div>
+              <p className="code-label">{experience.period}</p>
+              <h3>{experience.organization}</h3>
+              <p>{experience.type}</p>
+            </div>
+            <div>
+              <p>{experience.summary}</p>
+              <ul className="key-points">
+                {experience.highlights.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+              {experience.technologies.length > 0 ? (
+                <p className="technology-line">{experience.technologies.join(" / ")}</p>
+              ) : null}
+              {experience.url ? (
+                <div className="inline-links">
+                  <a href={experience.url} target="_blank" rel="noreferrer">
+                    関連サイト
+                  </a>
+                </div>
+              ) : null}
+            </div>
+          </article>
+        ))}
       </div>
     </section>
   );

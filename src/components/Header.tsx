@@ -1,7 +1,8 @@
 const links = [
-  ["FitLog", "#fitlog"],
-  ["経験", "#sprix"],
-  ["研究", "#research"],
+  ["技術実績", "#work"],
+  ["学歴", "#education"],
+  ["就業・インターン", "#experience"],
+  ["技術", "#skills"],
   ["連絡", "#contact"]
 ] as const;
 

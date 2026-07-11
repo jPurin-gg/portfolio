@@ -4,7 +4,7 @@ import { validateLocalData } from "../src/lib/data";
 try {
   const data = validateLocalData();
   console.log(
-    `Data OK: ${data.profile.name}, ${data.skills.length} skill(s), ${data.experiences.length} experience(s)`
+    `Data OK: ${data.profile.name}, ${data.skills.length} skill(s), ${data.workExperiences.length} work experience(s)`
   );
 } catch (error) {
   if (error instanceof ZodError) {

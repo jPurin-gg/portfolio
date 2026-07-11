@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Portfolio data",
   "type": "object",
-  "required": ["profile", "skills", "fitlog", "experiences", "research", "otherProjects"],
+  "required": ["profile", "skills", "fitlog", "workExperiences", "experiences", "research", "otherProjects"],
   "properties": {
     "$schema": { "type": "string" },
     "profile": {
@@ -38,10 +38,14 @@
     },
     "skills": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/skill" } },
     "fitlog": { "$ref": "#/$defs/fitlog" },
+    "workExperiences": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/workExperience" }
+    },
     "experiences": {
       "type": "array",
-      "minItems": 2,
-      "maxItems": 2,
+      "minItems": 1,
       "items": { "$ref": "#/$defs/experience" }
     },
     "research": { "$ref": "#/$defs/research" },
@@ -143,7 +147,7 @@
         "disclosure"
       ],
       "properties": {
-        "id": { "enum": ["sprix", "nutmeg"] },
+        "id": { "const": "nutmeg" },
         "organization": { "$ref": "#/$defs/text" },
         "period": { "$ref": "#/$defs/text" },
         "role": { "$ref": "#/$defs/text" },
@@ -153,6 +157,20 @@
         "decisions": { "$ref": "#/$defs/textList" },
         "learning": { "$ref": "#/$defs/text" },
         "disclosure": { "$ref": "#/$defs/text" }
+      }
+    },
+    "workExperience": {
+      "type": "object",
+      "required": ["id", "organization", "type", "period", "summary", "highlights", "technologies", "url"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+        "organization": { "$ref": "#/$defs/text" },
+        "type": { "$ref": "#/$defs/text" },
+        "period": { "$ref": "#/$defs/text" },
+        "summary": { "$ref": "#/$defs/text" },
+        "highlights": { "$ref": "#/$defs/textList" },
+        "technologies": { "type": "array", "items": { "$ref": "#/$defs/text" } },
+        "url": { "type": ["string", "null"], "format": "uri" }
       }
     },
     "research": {

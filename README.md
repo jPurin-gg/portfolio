@@ -12,13 +12,32 @@ docker compose up --build
 
 ## 主な編集箇所
 
-- プロフィール，技術，実務経験，研究: `src/data/portfolio.json`
+- プロフィール，技術，就業・インターン経験，研究: `src/data/portfolio.json`
 - FitLogの設計・機能・問題解決: `src/data/portfolio.json` の `fitlog`
 - その他の制作物: `src/data/portfolio.json` の `otherProjects`
 - レイアウト: `src/components/` と `src/app/globals.css`
 - OGPのテキストメタデータ: `src/app/layout.tsx`
 
 作品画像は `public/projects/<作品ID>/` に置き，`images` にパスとaltを追加できます．現在は画像を表示せず，偽のモック画像も使用していません．
+
+## 就業・インターン経験を追加
+
+`src/data/portfolio.json` の `workExperiences` に1件追加すると，画面に自動表示されます．
+
+```json
+{
+  "id": "example-intern",
+  "organization": "○○株式会社",
+  "type": "短期インターン",
+  "period": "2025年8月 / 5日間",
+  "summary": "Web APIの開発に参加しました．",
+  "highlights": ["チーム開発を経験", "コードレビューに参加"],
+  "technologies": ["Go", "PostgreSQL"],
+  "url": null
+}
+```
+
+`id` は英小文字・数字・ハイフンで一意にします．`url` がない場合は `null`，使用技術を公開しない場合は `technologies` を空配列にします．
 
 ## 検証
 
